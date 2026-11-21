@@ -1,16 +1,30 @@
 # 🛒 Product Performance & Conversion Funnel Analysis
 
-A comprehensive diagnostic analysis of E-commerce product portfolios focusing on Net Revenue yield, Refund Rate monitoring, and Step-by-Step Conversion Funnel optimization using interactive Plotly visualizations.
+> 🌐 **Portfolio Case Study:** [View full Case Study & Funnel Denominator Notes →](https://aominhtam-portfolio.vercel.app/projects/product-funnel.html)
+
+A diagnostic analysis of an e-commerce product catalog focusing on Net Revenue After Refunds, refund-rate monitoring, and sequential session-level Conversion Funnel diagnostics using interactive Plotly visualizations.
+
+---
+
+## 📦 Dataset & Funnel Denominators
+
+* **Project Type:** Personal Project / Simulated Business Case (*Maven Fuzzy Factory*)
+* **Dataset Source:** Maven Fuzzy Factory Teaching Dataset (`orders`, `order_items`, `order_item_refunds`, `products`, `website_sessions`, `website_pageviews`)
+* **Scale & Range:** `32,313` orders &bull; `472,871` total sessions &bull; `1,188,124` pageviews (Mar 2012 – Mar 2015, USD)
+* **Funnel Definition (Verified in Code):** Each step counts deduplicated `website_session_id`s (`groupby.max()`) progressing sequentially from `/products` (**`261,231`** catalog sessions):
+  * *The Original Mr. Fuzzy:* **`162,525`** PDP (`62.2%`) &rarr; **`69,957`** `/cart` (`43.0%`) &rarr; **`23,861`** `/thank-you-for-your-order` (`34.1%` Cart-to-Order)
+  * *The Forever Love Bear:* **`26,033`** PDP (`10.0%`) &rarr; **`14,485`** `/cart` (`55.6%`) &rarr; **`4,803`** `/thank-you-for-your-order` (`33.2%` Cart-to-Order)
+  * *Scope Note:* Sessions entering a PDP directly without `/products` sit outside this catalog-anchored funnel, and order refunds are deducted in SKU Net Revenue rather than removed from clickstream progression.
 
 ---
 
 ## 🎯 1. Business Context & Strategic Objectives
 
-* **Business Scenario:** The business is experiencing a discrepancy between top-of-funnel traffic and bottom-line revenue. The analytics team must audit product-level performance and identify precise drop-off points within the customer journey.
+* **Business Scenario:** The business observed a gap between top-of-funnel traffic and net revenue, requiring an audit of product-level refund risk and sequential conversion drop-off.
 * **Analytical Objectives:**
-  * Calculate GAAP-aligned Net Revenue by accounting for product refunds.
-  * Construct session-based conversion funnels tracking users from Catalog (`/products`) $\rightarrow$ Product Detail Page (PDP) $\rightarrow$ Cart $\rightarrow$ Checkout.
-  * Compare the behavioral conversion metrics between two flagship items: *The Original Mr. Fuzzy* vs. *The Forever Love Bear*.
+  * Calculate **Net Revenue After Refunds** (`Gross Revenue - Refund Amount`).
+  * Construct sequential session-based conversion funnels tracking users from Catalog (`/products`) &rarr; Product Detail Page (PDP) &rarr; Cart (`/cart`) &rarr; Order Confirmation (`/thank-you-for-your-order`).
+  * Compare behavioral conversion metrics between two flagship items: *The Original Mr. Fuzzy* vs. *The Forever Love Bear*.
 
 ---
 
@@ -28,23 +42,23 @@ A comprehensive diagnostic analysis of E-commerce product portfolios focusing on
 ## 📈 3. Key Findings & Insights
 
 ### 1. Revenue & Risk Portfolio
-* **Top Revenue Driver:** *The Original Mr. Fuzzy* drives the vast majority of net revenue. 
-* **Quality Control Risk:** *The Birthday Sugar Panda* exhibits the highest refund rate in the catalog, requiring immediate supply-chain or product-description audits.
+* **Top Revenue Driver:** *The Original Mr. Fuzzy* drives the largest share of net revenue.
+* **Refund Rate Anomaly:** *The Birthday Sugar Panda* exhibits the highest refund rate in the catalog, flagging it as a priority candidate for product quality and supplier investigation rather than a proven supplier defect.
 
 ### 2. Funnel Diagnostics (The "Love Bear" Paradox)
-* **Top-of-Funnel (Catalog $\rightarrow$ PDP):** *Mr. Fuzzy* captures a massive **62.2%** of all catalog traffic, while *Love Bear* struggles with visibility, capturing only **10.0%**.
-* **Mid-Funnel (PDP $\rightarrow$ Cart):** Once a user views the *Love Bear*, it demonstrates a significantly superior Cart-Add conversion rate (**55.6%**) compared to *Mr. Fuzzy* (**43.0%**). The product is highly persuasive but under-exposed.
+* **Top-of-Funnel (Catalog &rarr; PDP):** *Mr. Fuzzy* captures **62.2%** (`162,525`) of `/products` sessions, while *Love Bear* captures only **10.0%** (`26,033`), indicating substantially lower catalog click-through exposure (placement hypothesis to test).
+* **Mid-Funnel (PDP &rarr; Cart):** Once a user views *Love Bear*, it converts at a higher Cart-Add rate (**55.6%**) compared to *Mr. Fuzzy* (**43.0%**), making it a strong candidate for merchandising visibility tests.
 
-### 3. The Checkout Bottleneck
-* Across all product lines, the transition from Cart to Successful Order (`/thank-you`) suffers a **66% abandonment rate**. 
+### 3. The Cart-to-Order Bottleneck
+* Across both product lines, progression from `/cart` to **Order Confirmation (`/thank-you-for-your-order`)** drops by ~**66%** (`34.1%` / `33.2%` completion).
 
 ---
 
-## 🚀 4. Strategic Recommendations
+## 🚀 4. Proposed Experiments & Validation Plan
 
-1. **Leverage Traffic via Cross-Selling:** Given *Mr. Fuzzy's* massive traffic footprint and *Love Bear's* superior cart-add conversion, bundle the two products or inject *Love Bear* as a "Frequently Bought Together" widget on *Mr. Fuzzy's* page.
-2. **Checkout UX Overhaul:** A 66% cart abandonment rate points to severe friction (e.g., hidden shipping fees, mandatory account creation). Streamline the checkout process and make auxiliary costs transparent early in the funnel.
-3. **Automated Recovery:** Deploy an Abandoned Cart Retargeting flow (Email/SMS) triggering 1 hour and 24 hours after a user drops off at the `/cart` step.
+1. **Cross-Sell Placement Test:** Test placing *Love Bear* as a "Frequently Bought Together" widget on *Mr. Fuzzy*'s high-traffic PDP to evaluate catalog-to-PDP lift.
+2. **Checkout UX Audit:** Investigate hidden shipping costs or guest-checkout friction to address the ~66% cart-to-order drop-off rate.
+3. **Automated Recovery Pilot:** A/B test automated abandoned-cart recovery reminders (Email/SMS) at 1 hour and 24 hours post-abandonment, tracking **Cart-to-Order Completion Rate**, **Net Revenue per Session**, and **Refund Rate**.
 
 ---
 
