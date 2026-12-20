@@ -15,7 +15,13 @@ A diagnostic analysis of an e-commerce product catalog focusing on Net Revenue A
   * *The Original Mr. Fuzzy:* **`162,525`** PDP (`62.2%`) &rarr; **`69,957`** `/cart` (`43.0%`) &rarr; **`23,861`** `/thank-you-for-your-order` (`34.1%` Cart-to-Order)
   * *The Forever Love Bear:* **`26,033`** PDP (`10.0%`) &rarr; **`14,485`** `/cart` (`55.6%`) &rarr; **`4,803`** `/thank-you-for-your-order` (`33.2%` Cart-to-Order)
   * *Scope Note:* Sessions entering a PDP directly without `/products` sit outside this catalog-anchored funnel, and order refunds are deducted in SKU Net Revenue rather than removed from clickstream progression.
-  * *Denominator Equivalence (Verified on CSVs):* The `261,231` `/products` catalog session set is **100% identical** (`0` mismatches) to the `261,231` engaged (`pageviews > 1`) session set used in `user-journey-sankey-analysis`.
+  * *Denominator Equivalence (Verified on CSVs):* The `261,231` `/products` catalog session set is **100% identical** (`0` mismatches) to the `261,231` engaged (`pageviews > 1`) session set used in `user-journey-sankey-analysis`:
+    ```python
+    pv = pd.read_csv("data/website_pageviews.csv", usecols=["website_session_id", "pageview_url"])
+    engaged = set(pv.groupby("website_session_id").size().loc[lambda s: s > 1].index)
+    catalog = set(pv.loc[pv["pageview_url"] == "/products", "website_session_id"])
+    print(len(engaged), len(catalog), len(engaged ^ catalog))  # 261231 261231 0
+    ```
 
 ---
 
